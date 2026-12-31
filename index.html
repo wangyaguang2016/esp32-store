@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyNode - ESP32 Modules, Dev Boards & IoT Hardware</title>
+<meta name="description" content="ESP32-S3, ESP32-C6, ESP32-C3 dev boards, touch displays, camera modules and PoE hardware for OEM and wholesale orders. Worldwide shipping.">
+<style>
+:root{
+  --ink:#1d1d1f;
+  --ink-2:#6e6e73;
+  --ink-3:#86868b;
+  --line:#d2d2d7;
+  --soft:#f5f5f7;
+  --soft-2:#fafafa;
+  --accent:#0071e3;
+  --radius:18px;
+  --max:1120px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,"Noto Sans SC","PingFang SC",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- top contact bar ---------- */
+.topbar{background:var(--soft);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:18px;min-height:36px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;text-align:center}
+.topbar a{color:var(--ink);font-weight:500}
+.topbar a:hover{color:var(--accent)}
+.topbar .sep{color:var(--line)}
+@media(max-width:640px){.topbar .wrap{gap:10px;font-size:11.5px}}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;gap:28px}
+.brand{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.brand span{color:var(--ink-3);font-weight:400}
+.nav-links{display:flex;gap:24px;font-size:13.5px;color:var(--ink-2);margin-left:auto}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-size:13px;font-weight:500;background:var(--ink);color:#fff;padding:7px 15px;border-radius:980px;margin-left:6px;white-space:nowrap}
+.nav-cta:hover{background:#000}
+@media(max-width:820px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:88px 0 64px}
+.hero .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.05;letter-spacing:-.025em;font-weight:600;max-width:16em;margin:0 auto}
+.hero p.sub{font-size:clamp(1rem,1.6vw,1.22rem);color:var(--ink-2);max-width:38em;margin:22px auto 0;line-height:1.55}
+.hero-actions{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;padding:12px 26px;border-radius:980px;transition:.2s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+@media(max-width:640px){.hero{padding:60px 0 44px}}
+
+/* ---------- chip tabs ---------- */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 0 34px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:13.5px;padding:8px 17px;border-radius:980px;cursor:pointer;font-family:inherit;transition:.18s}
+.tab:hover{border-color:var(--ink-3);color:var(--ink)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:20px;padding-bottom:80px}
+.card{background:var(--soft);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.09)}
+.card .art{aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;position:relative}
+.card .art .chipname{font-size:20px;font-weight:600;letter-spacing:-.02em;color:rgba(0,0,0,.3)}
+.card .art .ph{position:absolute;bottom:9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.22);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.card .body{padding:18px 20px 22px;background:#fff;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.card .tag{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.45}
+.card .meta{margin-top:auto;padding-top:14px;font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center}
+.card .meta .price{color:var(--ink);font-weight:500}
+.card .arrow{transition:.2s}
+.card:hover .arrow{transform:translateX(3px)}
+
+/* ---------- section headings ---------- */
+.sec-head{text-align:center;padding:8px 0 36px}
+.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;font-weight:600}
+.sec-head p{color:var(--ink-2);font-size:1rem;margin-top:12px;max-width:34em;margin-left:auto;margin-right:auto}
+
+/* ---------- value strip ---------- */
+.values{background:var(--soft);padding:68px 0}
+.value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px;text-align:center}
+.value-grid h4{font-size:15px;font-weight:600;margin-bottom:8px}
+.value-grid p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.value-grid .n{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.06em;margin-bottom:10px}
+
+/* ---------- detail view ---------- */
+.detail{padding:44px 0 80px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-2);margin-bottom:28px;cursor:pointer}
+.back:hover{color:var(--accent)}
+.detail-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+.detail-art{background:var(--soft);border-radius:22px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.detail-art .chipname{font-size:34px;font-weight:600;color:rgba(0,0,0,.3);letter-spacing:-.02em}
+.detail-art .ph{position:absolute;bottom:16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.22);font-family:ui-monospace,Menlo,monospace}
+.detail h1{font-size:clamp(1.9rem,3.4vw,2.7rem);letter-spacing:-.025em;line-height:1.1;font-weight:600}
+.detail .lead{color:var(--ink-2);font-size:1rem;margin-top:14px;line-height:1.6}
+.pill{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.specs{width:100%;border-collapse:collapse;margin-top:26px;font-size:13.5px}
+.specs th,.specs td{text-align:left;padding:11px 0;border-bottom:1px solid #ececef;vertical-align:top}
+.specs th{color:var(--ink-2);font-weight:400;width:38%}
+.specs td{color:var(--ink);font-weight:500}
+.bullets{margin-top:24px;display:flex;flex-direction:column;gap:9px}
+.bullets div{font-size:13.5px;color:var(--ink-2);padding-left:20px;position:relative;line-height:1.5}
+.bullets div::before{content:"";position:absolute;left:4px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.quote-box{background:var(--soft);border-radius:var(--radius);padding:24px;margin-top:30px}
+.quote-box .h{font-size:14px;font-weight:600;margin-bottom:5px}
+.quote-box .s{font-size:13px;color:var(--ink-2);margin-bottom:16px;line-height:1.5}
+.quote-box .btn{width:100%;margin-bottom:10px}
+.quote-box .btn-ghost{background:#fff}
+@media(max-width:860px){.detail-grid{grid-template-columns:1fr;gap:30px}.detail-art{aspect-ratio:4/3}}
+
+/* ---------- footer ---------- */
+footer{background:var(--soft);border-top:1px solid #e8e8ed;padding:52px 0 40px;font-size:13px;color:var(--ink-2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(2,1fr);gap:36px;margin-bottom:32px}
+.foot-grid h5{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.foot-grid a{display:block;padding:4px 0;color:var(--ink-2)}
+.foot-grid a:hover{color:var(--accent)}
+.foot-note{border-top:1px solid #e2e2e7;padding-top:20px;font-size:12px;color:var(--ink-3);line-height:1.7}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr 1fr;gap:24px}}
+
+/* ---------- sticky whatsapp ---------- */
+.wa-fab{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.18);z-index:50;transition:.2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:28px;height:28px;fill:#fff}
+@media(max-width:640px){.wa-fab{right:16px;bottom:16px;width:48px;height:48px}}
+</style>
+</head>
+<body>
+
+<!-- ===== top contact bar ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <span>WhatsApp / WeChat <a href="https://wa.me/8615732660330" target="_blank" rel="noopener">+86 157 3266 0330</a></span>
+    <span class="sep">|</span>
+    <a href="mailto:505316892@qq.com">505316892@qq.com</a>
+    <span class="sep">|</span>
+    <span>Worldwide shipping - samples and OEM orders</span>
+  </div>
+</div>
+
+<!-- ===== nav ===== -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#/">Sky<span>Node</span></a>
+    <nav class="nav-links">
+      <a href="#board">Dev Boards</a>
+      <a href="#display">Displays</a>
+      <a href="#camera">Cameras</a>
+      <a href="#net">Connectivity</a>
+      <a href="#wholesale">Wholesale</a>
+    </nav>
+    <a class="nav-cta" href="mailto:505316892@qq.com?subject=Quote%20request%20-%20ESP32">Request a quote</a>
+  </div>
+</header>
+
+<!-- ===== View: home ===== -->
+<main id="view-home">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">ESP32 modules and hardware</div>
+      <h1>Boards that go straight into production.</h1>
+      <p class="sub">ESP32-S3, C6, C3 and P4 dev boards, capacitive touch displays, camera modules and PoE hardware. Wi-Fi 6, BLE 5, Thread and Zigbee, in stock for samples and volume orders.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#catalog">Browse the catalog</a>
+        <a class="btn btn-ghost" href="https://wa.me/8615732660330?text=Hi%2C%20I%20would%20like%20an%20ESP32%20quote." target="_blank" rel="noopener">Talk to sales</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="catalog">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="values" id="wholesale">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Built for resellers and OEM.</h2>
+        <p>Sample one board or place a five-figure order. Same lead time, same person answering your messages.</p>
+      </div>
+      <div class="value-grid">
+        <div><div class="n">01</div><h4>Sample first</h4><p>Single units shipped worldwide so you can test firmware and fitment before committing to volume.</p></div>
+        <div><div class="n">02</div><h4>Tiered pricing</h4><p>Quantity breaks from 10 to 1000+ pieces. Tell us the volume and we quote per order.</p></div>
+        <div><div class="n">03</div><h4>Custom firmware</h4><p>Pre-flashed firmware, custom logos and packaging for OEM and white-label projects.</p></div>
+        <div><div class="n">04</div><h4>Direct contact</h4><p>WhatsApp, WeChat or email. No ticket system, no reseller in the middle.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== View: product detail ===== -->
+<main id="view-detail" class="wrap detail" hidden>
+  <div class="back" id="back"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H4M7.5 4.5L4 8l3.5 3.5"/></svg> All products</div>
+  <div class="detail-grid">
+    <div class="detail-art" id="d-art"><span class="chipname"></span><span class="ph">product photo to be added</span></div>
+    <div>
+      <div class="pill" id="d-pill"></div>
+      <h1 id="d-name"></h1>
+      <p class="lead" id="d-lead"></p>
+      <table class="specs" id="d-specs"></table>
+      <div class="bullets" id="d-bullets"></div>
+      <div class="quote-box">
+        <div class="h">Request pricing</div>
+        <div class="s">Send the model and quantity you need. We reply with unit price, lead time and shipping cost.</div>
+        <a class="btn btn-dark" id="d-wa" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+        <a class="btn btn-ghost" id="d-mail">Send an email instead</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>SkyNode</h5>
+        <p style="line-height:1.6;max-width:28em">ESP32 modules and IoT hardware for distributors, integrators and OEM projects. Shenzhen warehouse, worldwide delivery.</p>
+      </div>
+      <div>
+        <h5>Catalog</h5>
+        <a href="#catalog">Dev boards</a>
+        <a href="#catalog">Displays and HMI</a>
+        <a href="#catalog">Camera modules</a>
+        <a href="#catalog">Connectivity</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="https://wa.me/8615732660330" target="_blank" rel="noopener">WhatsApp +86 157 3266 0330</a>
+        <a href="mailto:505316892@qq.com">505316892@qq.com</a>
+        <a href="#wholesale">Wholesale terms</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      Product photography and final specifications are being prepared for each SKU; confirm details before ordering. Prices are quoted per order and depend on volume, so they are not listed here.
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/8615732660330?text=Hi%2C%20I%20am%20interested%20in%20your%20ESP32%20modules." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.4 1.7 6.3L3 29l6.9-1.8c1.8 1 3.9 1.6 6.1 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8 0-6 4.9-10.9 10.9-10.9s10.9 4.9 10.9 10.9-4.9 10.9-10.9 10.9zm6-8.2c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+/* ===== data ===== */
+const PRODUCTS = [
+  {
+    id:"esp32-s3-devkit", name:"ESP32-S3 DevKit", chip:"ESP32-S3", cat:"board",
+    tag:"Dual-core LX7 with native USB and vector AI instructions.",
+    lead:"The reference board for anything that needs a screen, a camera or on-device inference. Native USB means no separate UART chip, and the vector instructions make lightweight vision models run on the module itself.",
+    specs:[
+      ["CPU","Dual-core Xtensa LX7, up to 240 MHz"],
+      ["Wireless","2.4 GHz Wi-Fi 802.11 b/g/n, Bluetooth 5 LE"],
+      ["Memory","512 KB SRAM, external PSRAM option"],
+      ["Flash","4 to 16 MB depending on module"],
+      ["USB","Native USB OTG, no bridge chip"],
+      ["Form factor","DevKitC style, breadboard friendly"]
+    ],
+    bullets:["Works with ESP-IDF and Arduino core out of the box","Pin-compatible with common S3 breakout shields","Volume available from 10 pcs"]
+  },
+  {
+    id:"esp32-s3-zero", name:"ESP32-S3 Zero", chip:"ESP32-S3", cat:"board",
+    tag:"Thumb-sized S3 board for wearables and dense enclosures.",
+    lead:"Same S3 silicon on a board small enough to fit behind a 1-inch display. Castellated edges let you solder it straight onto your own PCB as a module.",
+    specs:[
+      ["CPU","Dual-core Xtensa LX7, up to 240 MHz"],
+      ["Wireless","Wi-Fi 802.11 b/g/n, Bluetooth 5 LE"],
+      ["Memory","512 KB SRAM, PSRAM option"],
+      ["Pins","Castellated edge pads for direct PCB mounting"],
+      ["Power","USB-C, 5 V input"]
+    ],
+    bullets:["Fits wearable and handheld projects","Can be used as a solder-down module","Ideal for compact OEM designs"]
+  },
+  {
+    id:"esp32-c6-devkit", name:"ESP32-C6 DevKit", chip:"ESP32-C6", cat:"board",
+    tag:"Wi-Fi 6, BLE 5 and Thread/Zigbee on one radio.",
+    lead:"The board to pick when the product has to talk to Matter, Home Assistant or a Zigbee mesh and still hold a Wi-Fi 6 link. Target wake time keeps battery devices alive for months.",
+    specs:[
+      ["CPU","RISC-V single-core, up to 160 MHz"],
+      ["Wireless","Wi-Fi 6 802.11ax, Bluetooth 5 LE, 802.15.4"],
+      ["Protocols","Thread, Zigbee, Matter ready"],
+      ["Memory","512 KB SRAM"],
+      ["Power","Low-power modes for battery products"]
+    ],
+    bullets:["Matter and Thread reference examples available","802.15.4 radio shares the 2.4 GHz antenna","Good fit for smart home and sensor nodes"]
+  },
+  {
+    id:"esp32-c3-mini", name:"ESP32-C3 Mini Board", chip:"ESP32-C3", cat:"board",
+    tag:"The cheapest way to put Wi-Fi and BLE into a product.",
+    lead:"RISC-V core, single antenna, tiny footprint. When the job is a sensor that reports over Wi-Fi and nothing more, this is the board that keeps the bill of materials down.",
+    specs:[
+      ["CPU","RISC-V single-core, up to 160 MHz"],
+      ["Wireless","2.4 GHz Wi-Fi 802.11 b/g/n, Bluetooth 5 LE"],
+      ["Memory","400 KB SRAM"],
+      ["Size","Mini form factor, sub-30 mm board"],
+      ["Power","USB-C with onboard regulator"]
+    ],
+    bullets:["Lowest cost entry point for connected products","Enough GPIO for relays, sensors and LEDs","Widely supported in Arduino and ESP-IDF"]
+  },
+  {
+    id:"esp32-classic", name:"ESP32 WROOM DevKit", chip:"ESP32 Classic", cat:"board",
+    tag:"The original dual-core ESP32, still the cheapest proven option.",
+    lead:"Bluetooth Classic plus BLE, 520 KB of SRAM and a decade of community code behind it. For audio, serial bridging and legacy designs there is still nothing cheaper that works as reliably.",
+    specs:[
+      ["CPU","Dual-core Xtensa LX6, up to 240 MHz"],
+      ["Wireless","Wi-Fi 802.11 b/g/n, Bluetooth 4.2 BR/EDR and BLE"],
+      ["Memory","520 KB SRAM"],
+      ["Flash","4 MB typical, module dependent"],
+      ["Interfaces","UART, I2C, SPI, I2S, ADC, DAC"]
+    ],
+    bullets:["Bluetooth Classic for audio and SPP profiles","Huge library and tutorial base","Best price per unit at volume"]
+  },
+  {
+    id:"esp32-p4-board", name:"ESP32-P4 Display Board", chip:"ESP32-P4", cat:"board",
+    tag:"Dual RISC-V at 400 MHz with MIPI-CSI and MIPI-DSI.",
+    lead:"No Wi-Fi on chip, on purpose. The P4 drives high-resolution MIPI panels and cameras, and pairs with an ESP32-C6 over SDIO when the product also needs a radio. This is the HMI-class part.",
+    specs:[
+      ["CPU","Dual-core RISC-V, up to 400 MHz"],
+      ["Wireless","None on chip, pair with C6 or similar over SDIO"],
+      ["Display","MIPI-DSI output"],
+      ["Camera","MIPI-CSI input"],
+      ["Memory","768 KB SRAM plus external PSRAM"]
+    ],
+    bullets:["Built for 720p-class touch interfaces","Hardware JPEG and H.264 acceleration","Pair with a C6 module for Wi-Fi 6"]
+  },
+  {
+    id:"display-21-touch", name:"S3 Round Touch Display 2.1 in", chip:"ESP32-S3", cat:"display",
+    tag:"Round capacitive panel with the MCU built in.",
+    lead:"A complete HMI in one assembly: S3 module, IPS panel, capacitive touch and a backlight driver on a single board. Power it over USB-C and your interface is running.",
+    specs:[
+      ["Panel","Round IPS, capacitive touch"],
+      ["Controller","ESP32-S3 on board"],
+      ["Wireless","Wi-Fi and Bluetooth 5 LE"],
+      ["Power","USB-C, Li-ion header"],
+      ["Mounting","Four-point standoff pattern"]
+    ],
+    bullets:["Knob and gauge interfaces out of the box","LVGL example firmware included","Available with custom bezel colour"]
+  },
+  {
+    id:"display-amoled-18", name:"S3 AMOLED Display 1.8 in", chip:"ESP32-S3", cat:"display",
+    tag:"AMOLED panel for products where black has to be black.",
+    lead:"True black levels and a thin profile, at the size wearables and desk gadgets actually use. The S3 handles the frame buffer and touch input without an extra controller.",
+    specs:[
+      ["Panel","1.8-inch AMOLED, capacitive touch"],
+      ["Controller","ESP32-S3 on board"],
+      ["Wireless","Wi-Fi and Bluetooth 5 LE"],
+      ["Power","USB-C, battery header"]
+    ],
+    bullets:["High contrast for always-on interfaces","Slim enough for wearable enclosures","Custom glass and logo options"]
+  },
+  {
+    id:"display-28-ips", name:"S3 IPS Panel 2.8 in", chip:"ESP32-S3", cat:"display",
+    tag:"The workhorse panel for control panels and instruments.",
+    lead:"A square-ish IPS screen with touch on an S3 carrier. Big enough for a settings menu, small enough to fit a DIN-rail enclosure or a handheld meter.",
+    specs:[
+      ["Panel","2.8-inch IPS, capacitive or resistive touch"],
+      ["Controller","ESP32-S3 on board"],
+      ["Wireless","Wi-Fi and Bluetooth 5 LE"],
+      ["Interfaces","SPI display bus, USB-C for power and flashing"]
+    ],
+    bullets:["Standard choice for instrument front panels","Touch and display on one SPI bus set","Bulk pricing available"]
+  },
+  {
+    id:"esp32-cam", name:"ESP32 Camera Module", chip:"ESP32 Classic", cat:"camera",
+    tag:"OV2640 camera with Wi-Fi streaming, the classic build.",
+    lead:"The board behind a thousand DIY cameras. Two megapixels, JPEG compression in hardware and a Wi-Fi stack that streams MJPEG to a browser with no server in between.",
+    specs:[
+      ["Sensor","OV2640, 2 MP, up to 1600 x 1200"],
+      ["Controller","ESP32 with Wi-Fi"],
+      ["Output","JPEG and MJPEG streaming"],
+      ["Storage","microSD slot on board"],
+      ["Power","5 V, onboard regulator"]
+    ],
+    bullets:["Works with ESP-IDF camera examples","microSD for local capture","Cheapest camera path for volume products"]
+  },
+  {
+    id:"esp32-s3-ai-cam", name:"S3 AI Camera", chip:"ESP32-S3", cat:"camera",
+    tag:"5 MP sensor with on-device detection, no cloud.",
+    lead:"A higher-resolution sensor paired with S3 vector instructions, so face detection and simple object classification run on the board itself. Nothing leaves the device.",
+    specs:[
+      ["Sensor","5 MP CMOS, autofocus option"],
+      ["Controller","ESP32-S3 with PSRAM"],
+      ["Wireless","Wi-Fi and Bluetooth 5 LE"],
+      ["Inference","On-device, vector accelerated"],
+      ["Output","JPEG, MJPEG, RTSP option"]
+    ],
+    bullets:["On-device face and object detection","Autofocus variant available","Suitable for access control and counting"]
+  },
+  {
+    id:"esp32-poe-eth", name:"S3 PoE Ethernet Board", chip:"ESP32-S3", cat:"net",
+    tag:"One cable for power and network, industrial mounting.",
+    lead:"PoE in, Ethernet out, and the S3 on the same board. For ceiling sensors, gate controllers and factory nodes where running a second power line is the expensive part.",
+    specs:[
+      ["Power","802.3af PoE, single cable"],
+      ["Network","10/100 Ethernet PHY on board"],
+      ["Controller","ESP32-S3"],
+      ["Extras","Isolated input and relay header options"],
+      ["Mounting","DIN rail and panel options"]
+    ],
+    bullets:["No local power supply needed","Stable wired link for industrial sites","Isolation options for noisy environments"]
+  },
+  {
+    id:"esp32-s3-lora", name:"S3 LoRa Module", chip:"ESP32-S3", cat:"net",
+    tag:"Long range sub-GHz link when Wi-Fi does not reach.",
+    lead:"An SX1262 radio next to the S3, for sensors spread over kilometres. Farm, meter and environmental deployments where there is no access point to join.",
+    specs:[
+      ["Radio","SX1262, 868 / 915 MHz bands"],
+      ["Controller","ESP32-S3"],
+      ["Range","Kilometre-class line of sight"],
+      ["Power","USB-C or battery header"],
+      ["Antenna","SMA connector, external antenna"]
+    ],
+    bullets:["LoRa and LoRaWAN examples available","Band selectable per region","External antenna for real range"]
+  },
+  {
+    id:"esp32-relay-6ch", name:"S3 Relay Board 6 Channel", chip:"ESP32-S3", cat:"net",
+    tag:"Six dry-contact relays with Wi-Fi control.",
+    lead:"A ready-made controller for lighting, pumps and gates. Six isolated relay outputs, screw terminals and a DIN-rail case, with the Wi-Fi side already handled.",
+    specs:[
+      ["Outputs","6 x relay, dry contact"],
+      ["Controller","ESP32-S3"],
+      ["Wireless","Wi-Fi and Bluetooth 5 LE"],
+      ["Terminals","Screw terminal blocks"],
+      ["Enclosure","DIN rail mount option"]
+    ],
+    bullets:["Home Assistant and MQTT examples","Optocoupler isolation on inputs","Custom relay count on request"]
+  },
+  {
+    id:"epaper-watch", name:"1.54 in ePaper Watch Kit", chip:"ESP32-S3", cat:"display",
+    tag:"An e-paper watch you can program yourself.",
+    lead:"A 1.54-inch e-paper face on an S3 with a battery and strap, shipped as a working watch. Reads like paper, lasts weeks, and every screen is a bitmap you control.",
+    specs:[
+      ["Display","1.54-inch e-paper, high contrast"],
+      ["Controller","ESP32-S3 with BLE"],
+      ["Battery","Rechargeable, weeks per charge"],
+      ["Enclosure","Watch case with strap"],
+      ["Firmware","Custom bitmap faces over BLE"]
+    ],
+    bullets:["Sunlight readable, no backlight needed","Long standby for always-on faces","Development kit and finished unit options"]
+  }
+];
+
+const CATS = [
+  {key:"all", label:"All products"},
+  {key:"board", label:"Dev boards"},
+  {key:"display", label:"Displays and HMI"},
+  {key:"camera", label:"Cameras"},
+  {key:"net", label:"Connectivity and control"}
+];
+
+/* chip colour tint for the placeholder art */
+const TINTS = {
+  "ESP32-S3":"linear-gradient(140deg,#eef4ff,#dfe9fb)",
+  "ESP32-C6":"linear-gradient(140deg,#eefaf3,#dcefe4)",
+  "ESP32-C3":"linear-gradient(140deg,#fdf4e9,#f6e6d3)",
+  "ESP32 Classic":"linear-gradient(140deg,#f2f0fb,#e5e0f6)",
+  "ESP32-P4":"linear-gradient(140deg,#fdeef1,#f7dce2)"
+};
+
+const WA = "https://wa.me/8615732660330?text=";
+const MAIL = "mailto:505316892@qq.com?subject=";
+
+let active = "all";
+const $ = (s)=>document.querySelector(s);
+
+/* ===== home ===== */
+function renderTabs(){
+  $("#tabs").innerHTML = CATS.map(c=>
+    '<button class="tab'+(c.key===active?' active':'')+'" data-cat="'+c.key+'">'+c.label+'</button>'
+  ).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b=>{
+    b.addEventListener("click", ()=>{ active=b.dataset.cat; renderTabs(); renderGrid(); });
+  });
+}
+
+const ARROW = '<svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg>';
+
+function renderGrid(){
+  const list = PRODUCTS.filter(p=> active==="all" || p.cat===active);
+  $("#grid").innerHTML = list.map((p,i)=>{
+    const tint = TINTS[p.chip] || "linear-gradient(140deg,#f5f5f7,#ececf0)";
+    const rot = (i % 3) * 6;
+    return '<article class="card" data-id="'+p.id+'">'
+      + '<div class="art" style="background:'+tint+';filter:hue-rotate('+rot+'deg)"><span class="chipname">'+p.chip+'</span><span class="ph">photo to be added</span></div>'
+      + '<div class="body"><h3>'+p.name+'</h3><p class="tag">'+p.tag+'</p>'
+      + '<div class="meta"><span class="price">Contact for price</span>'+ARROW+'</div></div></article>';
+  }).join("");
+  $("#grid").querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("click", ()=> location.hash = "#/p/" + c.dataset.id);
+  });
+}
+
+/* ===== detail ===== */
+function renderDetail(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p){ location.hash="#/"; return; }
+  $("#d-art").style.background = TINTS[p.chip] || "linear-gradient(140deg,#f5f5f7,#ececf0)";
+  $("#d-art").querySelector(".chipname").textContent = p.chip;
+  $("#d-pill").textContent = p.chip;
+  $("#d-name").textContent = p.name;
+  $("#d-lead").textContent = p.lead;
+  $("#d-specs").innerHTML = p.specs.map(s=>'<tr><th>'+s[0]+'</th><td>'+s[1]+'</td></tr>').join("");
+  $("#d-bullets").innerHTML = p.bullets.map(b=>'<div>'+b+'</div>').join("");
+  $("#d-wa").href = WA + encodeURIComponent("Hi, I would like a quote for " + p.name + ". Quantity: ");
+  $("#d-mail").href = MAIL + encodeURIComponent("Quote request - " + p.name);
+  document.title = p.name + " - SkyNode";
+}
+
+/* ===== router ===== */
+function route(){
+  const h = location.hash || "#/";
+  if(h.indexOf("#/p/")===0){
+    $("#view-home").hidden = true;
+    $("#view-detail").hidden = false;
+    renderDetail(h.replace("#/p/",""));
+    window.scrollTo({top:0,behavior:"instant"});
+  } else {
+    $("#view-detail").hidden = true;
+    $("#view-home").hidden = false;
+    document.title = "SkyNode - ESP32 Modules, Dev Boards & IoT Hardware";
+    if(h !== "#/" && h !== "" && h !== "#") {
+      const t = document.querySelector(h);
+      if(t){ setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),20); return; }
+    }
+  }
+}
+
+$("#back").addEventListener("click", ()=>{ location.hash="#/"; });
+
+window.addEventListener("hashchange", route);
+renderTabs();
+renderGrid();
+route();
+</script>
+</body>
+</html>
