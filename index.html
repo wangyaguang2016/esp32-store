@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkyNode - ESP32 Modules, Dev Boards & IoT Hardware</title>
 <meta name="description" content="ESP32-S3, ESP32-C6, ESP32-C3 dev boards, touch displays, camera modules and PoE hardware for OEM and wholesale orders. Worldwide shipping.">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VVJLZYLVGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VVJLZYLVGV', {send_page_view: false});
+</script>
 <style>
 :root{
   --ink:#1d1d1f;
@@ -476,6 +484,12 @@ const MAIL = "mailto:505316892@qq.com?subject=";
 let active = "all";
 const $ = (s)=>document.querySelector(s);
 
+function gaEvent(name, params){ if(typeof gtag === 'function') gtag('event', name, params || {}); }
+function gaPage(){
+  if(typeof gtag !== 'function') return;
+  gtag('event', 'page_view', {page_path: location.hash || '#/', page_title: document.title});
+}
+
 /* ===== home ===== */
 function renderTabs(){
   $("#tabs").innerHTML = CATS.map(c=>
@@ -517,11 +531,15 @@ function renderDetail(id){
   $("#d-wa").href = WA + encodeURIComponent("Hi, I would like a quote for " + p.name + ". Quantity: ");
   $("#d-mail").href = MAIL + encodeURIComponent("Quote request - " + p.name);
   document.title = p.name + " - SkyNode";
+  gaEvent('view_product', {product_id:p.id, product_name:p.name, product_category:p.cat, chip:p.chip});
+  $("#d-wa").onclick = ()=> gaEvent('start_inquiry', {product_id:p.id, product_name:p.name, product_category:p.cat, channel:'whatsapp'});
+  $("#d-mail").onclick = ()=> gaEvent('start_inquiry', {product_id:p.id, product_name:p.name, product_category:p.cat, channel:'email'});
 }
 
 /* ===== router ===== */
 function route(){
   const h = location.hash || "#/";
+  gaPage();
   if(h.indexOf("#/p/")===0){
     $("#view-home").hidden = true;
     $("#view-detail").hidden = false;
@@ -539,6 +557,13 @@ function route(){
 }
 
 $("#back").addEventListener("click", ()=>{ location.hash="#/"; });
+
+document.addEventListener("click", e=>{
+  const a = e.target.closest("a[href]");
+  if(!a) return;
+  if(a.href.includes("wa.me")) gaEvent('contact_click', {channel:'whatsapp'});
+  else if(a.href.startsWith("mailto:")) gaEvent('contact_click', {channel:'email'});
+});
 
 window.addEventListener("hashchange", route);
 renderTabs();
