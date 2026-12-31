@@ -96,7 +96,8 @@ img{display:block;max-width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:20px;padding-bottom:80px}
 .card{background:var(--soft);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.09)}
-.card .art{aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;position:relative}
+.card .art{aspect-ratio:5/4;display:flex;align-items:center;justify-content:center;position:relative;background:#fff}
+.card .art img,.detail-art img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 .card .art .chipname{font-size:20px;font-weight:600;letter-spacing:-.02em;color:rgba(0,0,0,.3)}
 .card .art .ph{position:absolute;bottom:9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.22);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .card .body{padding:18px 20px 22px;background:#fff;flex:1;display:flex;flex-direction:column}
@@ -124,7 +125,7 @@ img{display:block;max-width:100%}
 .back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-2);margin-bottom:28px;cursor:pointer}
 .back:hover{color:var(--accent)}
 .detail-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
-.detail-art{background:var(--soft);border-radius:22px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.detail-art{background:#fff;border-radius:22px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .detail-art .chipname{font-size:34px;font-weight:600;color:rgba(0,0,0,.3);letter-spacing:-.02em}
 .detail-art .ph{position:absolute;bottom:16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.22);font-family:ui-monospace,Menlo,monospace}
 .detail h1{font-size:clamp(1.9rem,3.4vw,2.7rem);letter-spacing:-.025em;line-height:1.1;font-weight:600}
@@ -232,7 +233,7 @@ body.cookie-open .wa-fab{bottom:118px}
 <main id="view-detail" class="wrap detail" hidden>
   <div class="back" id="back"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H4M7.5 4.5L4 8l3.5 3.5"/></svg> All products</div>
   <div class="detail-grid">
-    <div class="detail-art" id="d-art"><span class="chipname"></span><span class="ph">product photo to be added</span></div>
+    <div class="detail-art" id="d-art"></div>
     <div>
       <div class="pill" id="d-pill"></div>
       <h1 id="d-name"></h1>
@@ -527,10 +528,8 @@ const ARROW = '<svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fil
 function renderGrid(){
   const list = PRODUCTS.filter(p=> active==="all" || p.cat===active);
   $("#grid").innerHTML = list.map((p,i)=>{
-    const tint = TINTS[p.chip] || "linear-gradient(140deg,#f5f5f7,#ececf0)";
-    const rot = (i % 3) * 6;
     return '<article class="card" data-id="'+p.id+'">'
-      + '<div class="art" style="background:'+tint+';filter:hue-rotate('+rot+'deg)"><span class="chipname">'+p.chip+'</span><span class="ph">photo to be added</span></div>'
+      + '<div class="art"><img src="assets/products/'+p.id+'.jpg" alt="'+p.name+'" loading="lazy"></div>'
       + '<div class="body"><h3>'+p.name+'</h3><p class="tag">'+p.tag+'</p>'
       + '<div class="meta"><span class="price">Contact for price</span>'+ARROW+'</div></div></article>';
   }).join("");
@@ -543,8 +542,7 @@ function renderGrid(){
 function renderDetail(id){
   const p = PRODUCTS.find(x=>x.id===id);
   if(!p){ location.hash="#/"; return; }
-  $("#d-art").style.background = TINTS[p.chip] || "linear-gradient(140deg,#f5f5f7,#ececf0)";
-  $("#d-art").querySelector(".chipname").textContent = p.chip;
+  $("#d-art").innerHTML = '<img src="assets/products/'+p.id+'.jpg" alt="'+p.name+'">';
   $("#d-pill").textContent = p.chip;
   $("#d-name").textContent = p.name;
   $("#d-lead").textContent = p.lead;
