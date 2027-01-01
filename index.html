@@ -522,7 +522,7 @@ function renderTabs(){
     '<button class="tab'+(c.key===active?' active':'')+'" data-cat="'+c.key+'">'+c.label+'</button>'
   ).join("");
   $("#tabs").querySelectorAll(".tab").forEach(b=>{
-    b.addEventListener("click", ()=>{ active=b.dataset.cat; renderTabs(); renderGrid(); });
+    b.addEventListener("click", ()=>{ active=b.dataset.cat; gaEvent('filter_click', {category:b.dataset.cat}); renderTabs(); renderGrid(); });
   });
 }
 
