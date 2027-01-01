@@ -640,9 +640,14 @@ $("#back").addEventListener("click", ()=>{ location.hash="#/"; });
 document.addEventListener("click", e=>{
   const a = e.target.closest("a[href]");
   if(!a) return;
-  if(a.href.includes("wa.me")) gaEvent('contact_click', {channel:'whatsapp'});
-  else if(a.href.startsWith("mailto:")) gaEvent('contact_click', {channel:'email'});
-  else if(a.closest('.nav-links') || a.closest('footer'))
+  const isWa = a.href.includes("wa.me"), isMail = a.href.startsWith("mailto:");
+  if(isWa || isMail){
+    const channel = isMail ? 'email' : 'whatsapp';
+    gaEvent('contact_click', {channel});
+    if(a.id !== 'd-wa' && a.id !== 'd-mail') gaEvent('start_inquiry', {channel, location:'other', product_id:'', product_name:'', product_category:''});
+    return;
+  }
+  if(a.closest('.nav-links') || a.closest('footer'))
     gaEvent('nav_click', {link_text: a.textContent.trim(), link_href: a.getAttribute('href') || ''});
 });
 
