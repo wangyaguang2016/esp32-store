@@ -600,7 +600,7 @@ function renderGrid(){
     const catOk = active==="all" || p.cat===active;
     if(!catOk) return false;
     if(!q) return true;
-    return [p.id,p.name,p.tag,p.chip,p.cat].filter(Boolean).join(' ').toLowerCase().indexOf(q)>=0;
+    return [p.id,p.name,p.chip].filter(Boolean).join(' ').toLowerCase().indexOf(q)>=0;
   });
   if(!list.length){ $("#grid").innerHTML = '<p class="search-empty">No models match your search.</p>'; return; }
   $("#grid").innerHTML = list.map((p,i)=>{
