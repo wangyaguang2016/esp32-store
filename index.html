@@ -179,6 +179,11 @@ footer{background:var(--soft);border-top:1px solid #e8e8ed;padding:52px 0 40px;f
 .wa-fab .wa-text{white-space:nowrap}
 body.cookie-open .wa-fab{bottom:118px}
 @media(max-width:640px){.wa-fab{right:16px;bottom:16px}body.cookie-open .wa-fab{bottom:122px}.wa-fab .wa-chip{padding:13px;border-radius:50%}.wa-fab .wa-text{display:none}}
+.search-box{position:relative;max-width:520px;margin:0 0 20px}
+.search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#86868b;pointer-events:none}
+#searchInput{width:100%;padding:13px 16px 13px 46px;border:1px solid #d2d2d7;border-radius:14px;font-size:15px;background:#f5f5f7;color:#1d1d1f;outline:none;box-sizing:border-box}
+#searchInput:focus{border-color:#0071e3;background:#fff}
+.search-empty{text-align:center;color:#86868b;padding:24px 0 0;margin:0}
 </style>
 </head>
 <body>
@@ -227,6 +232,10 @@ body.cookie-open .wa-fab{bottom:118px}
   </section>
 
   <section class="wrap" id="catalog">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="text" placeholder="Search model or name…" autocomplete="off" aria-label="Search model or name">
+    </div>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -564,6 +573,7 @@ const WA = "https://wa.me/8615732660330?text=";
 const MAIL = "mailto:505316892@qq.com?subject=";
 
 let active = "all";
+let searchQ = "";
 const $ = (s)=>document.querySelector(s);
 
 function gaEvent(name, params){ if(typeof gtag === 'function') gtag('event', name, params || {}); }
@@ -585,7 +595,14 @@ function renderTabs(){
 const ARROW = '<svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg>';
 
 function renderGrid(){
-  const list = PRODUCTS.filter(p=> active==="all" || p.cat===active);
+  const q=searchQ.trim().toLowerCase();
+  const list = PRODUCTS.filter(p=>{
+    const catOk = active==="all" || p.cat===active;
+    if(!catOk) return false;
+    if(!q) return true;
+    return [p.id,p.name,p.tag,p.chip,p.cat].filter(Boolean).join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  if(!list.length){ $("#grid").innerHTML = '<p class="search-empty">No models match your search.</p>'; return; }
   $("#grid").innerHTML = list.map((p,i)=>{
     return '<article class="card" data-id="'+p.id+'">'
       + '<div class="art"><img src="assets/products/'+p.id+'.jpg" alt="'+p.name+'" loading="lazy"></div>'
@@ -654,6 +671,11 @@ document.addEventListener("click", e=>{
 window.addEventListener("hashchange", route);
 renderTabs();
 renderGrid();
+(function(){
+  var input=$("#searchInput");
+  if(!input) return;
+  input.addEventListener("input", ()=>{ searchQ=input.value; renderGrid(); });
+})();
 route();
 </script>
 
